@@ -7,6 +7,7 @@ import org.skypro.skyshop.search.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -94,17 +95,32 @@ public class App {
         searchEngine.add(new Article("Ноутбуки для работы", "Как выбрать ноутбук для офисной работы и учёбы"));
 
 
-        System.out.println("Поиск по запросу 'Смартфон':");
-        System.out.println(searchEngine.search("Смартфон"));
+        Map<String, Searchable> searchResults = searchEngine.search("Смартфон");
+        System.out.println("Найдено элементов: " + searchResults.size());
+        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
+            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        }
 
+        searchResults = searchEngine.search("Ноутбук");
         System.out.println("\nПоиск по запросу 'Ноутбук':");
-        System.out.println(searchEngine.search("Ноутбук"));
+        System.out.println("Найдено элементов: " + searchResults.size());
+        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
+            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        }
 
+        searchResults = searchEngine.search("ИИ");
         System.out.println("\nПоиск по запросу 'ИИ':");
-        System.out.println(searchEngine.search("ИИ"));
+        System.out.println("Найдено элементов: " + searchResults.size());
+        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
+            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        }
 
+        searchResults = searchEngine.search("Apple");
         System.out.println("\nПоиск по запросу 'Apple':");
-        System.out.println(searchEngine.search("Apple"));
+        System.out.println("Найдено элементов: " + searchResults.size());
+        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
+            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        }
 
         System.out.println("\n\n=== ТЕСТИРОВАНИЕ МЕТОДА FINDBESTMATCH ===");
 
@@ -142,7 +158,5 @@ public class App {
         } catch (BestResultNotFound e) {
             System.out.println("Ошибка: " + e.getMessage());
         }
-
-
     }
 }

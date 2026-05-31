@@ -2,25 +2,28 @@ package org.skypro.skyshop.search;
 import org.skypro.skyshop.search.Searchable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
     private final List<Searchable> items = new ArrayList<>();
-
 
     public void add(Searchable item) {
         items.add(item);
     }
 
-public List<Searchable> search(String query) {
-    List<Searchable> results = new ArrayList<>();
+    public Map<String, Searchable> search(String query) {
+        Map<String, Searchable> result = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
-    for (Searchable item : items) {
-        if (item.getSearchTerm().contains(query)) {
-            results.add(item); // Добавляем все подходящие, без ограничения в 5
+        for (Searchable item : items) {
+            if (item.getSearchTerm().contains(query)) {
+                result.put(item.getName(), item);
+            }
         }
-        }
-        return results;
+
+        return result;
     }
+
     public Searchable findBestMatch(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {
             throw new BestResultNotFound("Поисковый запрос не может быть пустым");
