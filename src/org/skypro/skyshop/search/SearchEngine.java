@@ -1,28 +1,29 @@
 package org.skypro.skyshop.search;
 import org.skypro.skyshop.search.Searchable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+
+import java.util.*;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class SearchEngine {
-    private final List<Searchable> items = new ArrayList<>();
+    private final Set<Searchable> items = new HashSet<>();
 
     public void add(Searchable item) {
         items.add(item);
     }
 
-    public Map<String, Searchable> search(String query) {
-        Map<String, Searchable> result = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    public Set<Searchable> search(String query) {
+        Set<Searchable> result = new TreeSet<>(new SearchableComparator());
 
         for (Searchable item : items) {
             if (item.getSearchTerm().contains(query)) {
-                result.put(item.getName(), item);
+                result.add(item);
             }
         }
 
         return result;
     }
+
 
     public Searchable findBestMatch(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {
@@ -32,8 +33,7 @@ public class SearchEngine {
         Searchable bestMatch = null;
         int maxOccurrences = -1;
 
-        for (int i = 0; i < items.size(); i++) {
-            Searchable item = items.get(i);
+        for (Searchable item : items) {
             String searchTerm = item.getSearchTerm();
             int occurrences = countOccurrences(searchTerm, search);
 

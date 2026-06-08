@@ -8,6 +8,7 @@ import org.skypro.skyshop.search.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class App {
     public static void main(String[] args) {
@@ -95,31 +96,31 @@ public class App {
         searchEngine.add(new Article("Ноутбуки для работы", "Как выбрать ноутбук для офисной работы и учёбы"));
 
 
-        Map<String, Searchable> searchResults = searchEngine.search("Смартфон");
+        Set<Searchable> searchResults = searchEngine.search("Смартфон");
         System.out.println("Найдено элементов: " + searchResults.size());
-        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
-            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        for (Searchable item : searchResults) {
+            System.out.println("- " + item.getStringRepresentation());
         }
 
         searchResults = searchEngine.search("Ноутбук");
         System.out.println("\nПоиск по запросу 'Ноутбук':");
         System.out.println("Найдено элементов: " + searchResults.size());
-        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
-            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        for (Searchable item : searchResults) {
+            System.out.println("- " + item.getStringRepresentation());
         }
 
         searchResults = searchEngine.search("ИИ");
         System.out.println("\nПоиск по запросу 'ИИ':");
         System.out.println("Найдено элементов: " + searchResults.size());
-        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
-            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        for (Searchable item : searchResults) {
+            System.out.println("- " + item.getStringRepresentation());
         }
 
         searchResults = searchEngine.search("Apple");
         System.out.println("\nПоиск по запросу 'Apple':");
         System.out.println("Найдено элементов: " + searchResults.size());
-        for (Map.Entry<String, Searchable> entry : searchResults.entrySet()) {
-            System.out.println("- " + entry.getKey() + ": " + entry.getValue().getStringRepresentation());
+        for (Searchable item : searchResults) {
+            System.out.println("- " + item.getStringRepresentation());
         }
 
         System.out.println("\n\n=== ТЕСТИРОВАНИЕ МЕТОДА FINDBESTMATCH ===");
